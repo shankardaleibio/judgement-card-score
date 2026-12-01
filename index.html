@@ -1,577 +1,95 @@
- 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="or">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#651c25">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json">
-<title>Judgement | Odisha Edition</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#641d2a">
+<meta name="description" content="Odisha Heritage Judgement Card Scoreboard">
+<link rel="manifest" href="manifest.json">
+<title>ଓଡ଼ିଶା ହେରିଟେଜ୍ • ଜଜମେଣ୍ଟ</title>
 <style>
-:root {
-  --red:#791f2c;
-  --dark:#43151e;
-  --gold:#d6a441;
-  --yellow:#f5d78c;
-  --cream:#fff8e9;
-  --paper:#f8edda;
-  --text:#422b27;
-  --muted:#94766b;
-  --green:#176b52;
-  --border:#dfbd83;
-}
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  min-height:100vh;
-  padding:20px 14px;
-  color:var(--text);
-  font-family:Georgia,'Times New Roman',serif;
-  background:
-    radial-gradient(ellipse at top,#fff5df 0%,transparent 65%),
-    linear-gradient(135deg,#e9d2ad,#f8edda,#e8d0aa);
-}
-
-main {max-width:780px;margin:auto}
-
-header {
-  text-align:center;
-  padding:23px 12px 18px;
-  background:var(--red);
-  color:var(--cream);
-  border:3px double var(--gold);
-  border-radius:20px 20px 5px 5px;
-  position:relative;
-  overflow:hidden;
-}
-
-header:before,header:after {
-  content:"❀";
-  position:absolute;
-  color:var(--gold);
-  font-size:45px;
-  top:10px;
-  opacity:.75;
-}
-
-header:before {left:14px}
-header:after {right:14px}
-
-.eyebrow {
-  color:var(--yellow);
-  font-size:11px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-}
-
-header h1 {
-  margin:9px 0;
-  font-size:clamp(27px,6vw,39px);
-}
-
-header p {
-  margin:0;
-  color:#f4dfbb;
-  font-size:13px;
-}
-
-.ornament {
-  text-align:center;
-  color:var(--red);
-  font-size:22px;
-  margin:13px 0;
-}
-
-.wheel {
-  width:68px;
-  height:68px;
-  margin:15px auto 0;
-  display:grid;
-  place-items:center;
-  border:3px solid var(--gold);
-  border-radius:50%;
-  color:var(--yellow);
-  font-size:39px;
-  background:#581923;
-}
-
-.toolbar {
-  display:flex;
-  gap:9px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin:18px 0;
-}
-
-button {
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  font-size:13px;
-  font-weight:bold;
-  cursor:pointer;
-  background:var(--gold);
-  color:#392019;
-  font-family:inherit;
-}
-
-button:active {transform:scale(.97)}
-
-button.secondary {
-  background:#fff4df;
-  border:1px solid var(--border);
-  color:var(--red);
-}
-
-button.danger {
-  background:#6b2631;
-  color:white;
-}
-
-.teams {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-
-.team {
-  min-width:0;
-  padding:17px 13px;
-  border:2px solid var(--border);
-  border-radius:16px;
-  background:var(--cream);
-  box-shadow:0 7px 18px #63301b16;
-  position:relative;
-  overflow:hidden;
-}
-
-.team:before {
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:5px;
-  background:var(--red);
-}
-
-.team h2 {
-  text-align:center;
-  color:var(--red);
-  font-size:16px;
-  letter-spacing:2px;
-  margin:8px 0 14px;
-}
-
-.name {
-  width:100%;
-  padding:11px;
-  text-align:center;
-  font-family:inherit;
-  font-size:16px;
-  font-weight:bold;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:#fffaf0;
-  color:var(--dark);
-  outline:none;
-}
-
-.name:focus,.entry input:focus {
-  border-color:var(--red);
-  box-shadow:0 0 0 2px #791f2c20;
-}
-
-.score {
-  text-align:center;
-  font-family:Georgia,serif;
-  font-size:clamp(43px,10vw,65px);
-  font-weight:bold;
-  color:var(--red);
-  margin:14px 0 4px;
-  font-variant-numeric:tabular-nums;
-}
-
-.score-label {
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:3px;
-  margin-bottom:15px;
-}
-
-.entry {
-  display:flex;
-  gap:6px;
-}
-
-.entry input {
-  width:100%;
-  min-width:0;
-  padding:12px 7px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  font-size:16px;
-  background:white;
-  color:var(--text);
-}
-
-.entry button {
-  white-space:nowrap;
-  background:var(--green);
-  color:white;
-}
-
-.hint {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin:10px 0 0;
-}
-
-.history {
-  margin-top:18px;
-  padding:17px;
-  border:2px solid var(--border);
-  border-radius:15px;
-  background:var(--cream);
-}
-
-.history h3 {
-  text-align:center;
-  color:var(--red);
-  font-size:19px;
-  margin:0 0 5px;
-}
-
-.subtitle {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin:0 0 14px;
-}
-
-.round {
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  align-items:center;
-  gap:7px;
-  padding:12px 3px;
-  border-top:1px dashed var(--border);
-  font-family:system-ui,sans-serif;
-  font-size:12px;
-}
-
-.round b {
-  display:block;
-  color:var(--red);
-  font-size:15px;
-  margin-top:3px;
-}
-
-.round small {
-  color:var(--muted);
-}
-
-.round .total {
-  text-align:right;
-  color:var(--green);
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.empty {
-  padding:23px 5px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.footer {
-  text-align:center;
-  color:#76594b;
-  font-size:11px;
-  line-height:1.8;
-  margin:20px 0 5px;
-}
-
-.footer strong {color:var(--red)}
-
-@media(max-width:420px) {
-  body {padding:12px 9px}
-  .team {padding:14px 9px}
-  .entry {flex-direction:column}
-  .entry button {width:100%}
-  .round {font-size:10px}
-  .toolbar button {padding:10px;font-size:11px}
-}
+:root{--wine:#681e2c;--wine2:#7e2637;--cream:#f7e8c9;--paper:#fff9eb;--gold:#d8b76b;--gold2:#f2d99a;--green:#176b55;--ink:#4d1824;--muted:#9a7c68;--glass:rgba(255,250,237,.78);--shadow:0 22px 55px #3d101b28, inset 0 1px 0 #ffffffaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Noto Serif Oriya","Noto Serif",serif;background:radial-gradient(ellipse at 12% 12%,#fff2d7 0,transparent 34%),radial-gradient(ellipse at 88% 35%,#e8c98f66 0,transparent 30%),linear-gradient(145deg,#f7e8c9,#f1d9ad 55%,#f9edd7);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#8c4b3c 1px,transparent 1px);background-size:23px 23px;mask-image:linear-gradient(to bottom,#000,transparent 80%);z-index:-1}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.orb{position:absolute;border-radius:50%;filter:blur(35px);opacity:.23;animation:drift 16s ease-in-out infinite alternate}.orb.a{width:250px;height:250px;background:#bd7e45;top:8%;left:-90px}.orb.b{width:300px;height:300px;background:#7a2939;right:-140px;top:45%;animation-delay:-6s}.orb.c{width:180px;height:180px;background:#d8b76b;left:45%;bottom:-80px;animation-delay:-3s}
+@keyframes drift{to{transform:translate3d(50px,-35px,0) scale(1.15)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-14px) rotate(7deg)}}@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes pop{0%{transform:scale(.88);opacity:.3}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}@keyframes confetti{to{transform:translateY(110vh) rotate(700deg);opacity:0}}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d8b76b55}50%{box-shadow:0 0 0 10px #d8b76b00}}
+.shell{width:min(100%,1000px);margin:auto;padding:22px 18px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brandmini{letter-spacing:.22em;font-size:11px;font-weight:bold;color:#8b5b38}.controls{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #d6b96f;background:#fff7e6;color:var(--wine);padding:11px 15px;border-radius:15px;font:700 14px Georgia,serif;box-shadow:0 5px 0 #d9c28c55,0 10px 22px #5a192014;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #d9c28c55,0 15px 25px #5a192022}.btn:active{transform:translateY(2px) scale(.98)}.btn.primary{background:var(--wine);color:#fff5dc;border-color:#a45b48}.btn.green{background:var(--green);color:white;border-color:#4d9c7e}.btn.small{padding:9px 12px;font-size:12px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:2px solid var(--gold);border-radius:30px;padding:28px 22px 30px;text-align:center;color:#ffedc0;background:linear-gradient(145deg,#7b2434,#651c2b 58%,#4c1523);box-shadow:0 18px 0 #5c1a2a18,0 28px 55px #5b192a35,inset 0 0 0 5px #f0d48b22,inset 0 0 0 8px #d6af5a12;transform-style:preserve-3d}.hero:before{content:"";position:absolute;inset:8px;border:1px solid #d8b76b77;border-radius:23px;pointer-events:none}.hero:after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,#fff2bd13 48%,#fff2bd22 52%,transparent 60%);background-size:200% 100%;animation:shimmer 12s linear infinite;z-index:-1}
+.corner{position:absolute;font-size:54px;color:#d9b45e;opacity:.8;animation:float 6s ease-in-out infinite}.corner.left{left:24px;top:40px}.corner.right{right:24px;top:40px;animation-delay:-3s}.heritage{font-size:clamp(11px,2vw,15px);letter-spacing:.28em;color:#f3d994;margin:12px 0 20px}.wheel{width:86px;height:86px;margin:0 auto 12px;border:4px solid #d7b35f;border-radius:50%;display:grid;place-items:center;font-size:48px;color:#f4d98e;background:#4d1726;box-shadow:0 0 0 8px #d5ae5a13,0 0 25px #d5ae5a22;animation:bob 5s ease-in-out infinite}.hero h1{font-size:clamp(36px,7vw,62px);margin:8px 0 10px;letter-spacing:-.04em;color:#fff4d7;text-shadow:0 4px 0 #35101c55}.hero p{margin:0;color:#f4dcb0;font-size:clamp(14px,2.8vw,21px)}.ornament{margin:22px auto 24px;text-align:center;color:var(--wine);font-size:26px;letter-spacing:.35em;animation:bob 4s ease-in-out infinite}.gamebar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;perspective:900px}.team{position:relative;overflow:hidden;border:1.5px solid #d6b86d;border-radius:27px;background:linear-gradient(145deg,#fffaf0dd,#fff7e6ee);backdrop-filter:blur(18px);box-shadow:var(--shadow),0 15px 30px #6b23301c;transform-style:preserve-3d;transition:transform .3s,box-shadow .3s;animation:pop .5s both}.team:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#6d1f2f,#d8b76b,#6d1f2f);background-size:200%;animation:shimmer 8s linear infinite}.team:hover{transform:translateY(-5px) rotateX(1.5deg);box-shadow:0 30px 65px #5b192a27,inset 0 1px 0 #fff}.teaminner{padding:23px 17px 22px;text-align:center}.teamlabel{font-size:clamp(15px,3vw,23px);letter-spacing:.1em;color:var(--wine);margin:3px 0 18px}.name{width:100%;font:700 23px Georgia,serif;text-align:center;color:var(--ink);background:#fffaf0;border:1.5px solid #dfc98f;border-radius:16px;padding:16px 8px;outline:none;box-shadow:inset 0 2px 5px #6a25300a}.name:focus,.points:focus{border-color:#b78a37;box-shadow:0 0 0 4px #d8b76b33}.score{font-size:clamp(54px,10vw,82px);line-height:1;font-weight:bold;color:var(--wine);margin:25px 0 10px;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #d9b76b22}.score.bump{animation:pop .35s}.scorecaption{font-size:11px;letter-spacing:.35em;color:#a48a73;margin-bottom:24px}.points{width:100%;border:1.5px solid #ddc78c;border-radius:15px;padding:16px 12px;background:#fffdf7;font:18px system-ui;outline:none;color:var(--ink);margin-bottom:10px}.add{width:100%;border:0;border-radius:15px;padding:16px 12px;background:linear-gradient(135deg,#1c755c,#145c49);color:#fff7e6;font:700 18px Georgia,serif;box-shadow:0 6px 0 #0b4d3c2b;cursor:pointer;transition:.2s}.add:hover{filter:brightness(1.08);transform:translateY(-2px)}.add:active{transform:translateY(2px)}.hint{font-size:13px;color:#a18a75;margin:14px 0 0}.history{margin-top:24px;padding:25px 22px;border:1.5px solid #d6b86d;border-radius:27px;background:#fff9ebd9;backdrop-filter:blur(15px);box-shadow:var(--shadow)}.history h2{text-align:center;color:var(--wine);font-size:clamp(23px,4vw,34px);margin:0 0 8px}.history .sub{text-align:center;color:#9e846e;margin:0 0 20px}.historylist{display:grid;gap:9px}.historyrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 13px;border:1px dashed #d9c28c;border-radius:13px;background:#fffdf5a6;font-size:14px}.historyrow strong{color:var(--wine)}.empty{text-align:center;color:#a18a75;padding:20px}.footer{text-align:center;color:#a08369;font-size:12px;letter-spacing:.08em;margin:25px 0 0}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#581a29;color:#fff1cd;border:1px solid #d8b76b;padding:12px 18px;border-radius:16px;box-shadow:0 15px 35px #35101c44;transition:.25s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.petal{position:fixed;top:-30px;pointer-events:none;z-index:10;color:#b8893d;text-shadow:0 1px 4px #fff5d5;animation:confetti linear forwards;opacity:.75}.winner{outline:3px solid #d8b76b;animation:pulse 1.5s infinite}.lang{min-width:70px}
+@media(max-width:560px){.shell{padding:14px 12px 35px}.topbar{align-items:flex-start}.brandmini{font-size:9px;letter-spacing:.12em;padding-top:10px}.hero{padding:24px 13px 25px;border-radius:24px}.corner{font-size:38px;top:35px!important}.corner.left{left:14px}.corner.right{right:14px}.heritage{letter-spacing:.15em;margin:7px 0 18px}.wheel{width:70px;height:70px;font-size:39px}.gamebar{gap:7px}.btn{padding:10px 11px;font-size:12px;border-radius:13px}.scoregrid{gap:10px}.team{border-radius:22px}.teaminner{padding:20px 11px 18px}.teamlabel{letter-spacing:.05em;font-size:14px;margin-bottom:14px}.name{font-size:19px;padding:13px 4px}.score{font-size:clamp(46px,12vw,65px);margin:22px 0 9px}.scorecaption{letter-spacing:.18em;font-size:9px;margin-bottom:19px}.points{padding:14px 8px;font-size:16px}.add{font-size:16px;padding:14px 6px}.hint{font-size:11px;line-height:1.4}.history{padding:20px 13px;border-radius:22px}.historyrow{font-size:12px;padding:10px}.history h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-<main>
-
-<header>
-  <div class="eyebrow">ଓଡ଼ିଶା • Odisha Heritage</div>
-  <div class="wheel">☸</div>
-  <h1>Judgement</h1>
-  <p>Traditional Card Game Score Calculator</p>
-</header>
-
-<div class="ornament">❖ ✦ ❖</div>
-
-<div class="toolbar">
-  <button class="secondary" onclick="undo()">↶ Undo Round</button>
-  <button class="secondary" onclick="exportScores()">↓ Download</button>
-  <button class="danger" onclick="resetGame()">↻ Reset Game</button>
+<div class="ambient" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+<div class="shell">
+<header class="topbar"><div class="brandmini">ODISHA HERITAGE • CARD TABLE</div><div class="controls"><button class="btn small lang" id="langBtn">ଓଡ଼ିଆ</button></div></header>
+<section class="hero" id="hero">
+<div class="corner left">❀</div><div class="corner right">❀</div>
+<div class="heritage">ଓଡ଼ିଶା • ODISHA HERITAGE</div>
+<div class="wheel" aria-hidden="true">☸</div>
+<h1 id="title">ଜଜମେଣ୍ଟ</h1><p id="subtitle">ପାରମ୍ପରିକ କାର୍ଡ ଖେଳ ସ୍କୋର କାଲକୁଲେଟର</p>
+</section>
+<div class="ornament" aria-hidden="true">◆ ✦ ◆</div>
+<div class="gamebar">
+<button class="btn" id="undoBtn">↶ ରାଉଣ୍ଡ Undo</button>
+<button class="btn" id="downloadBtn">↓ Download</button>
+<button class="btn primary" id="resetBtn">⟳ ଖେଳ Reset</button>
 </div>
-
-<section class="teams">
-
-  <article class="team">
-    <h2>✿ TEAM 01 ✿</h2>
-    <input class="name" id="name1"
-      value="Team A" aria-label="Team 1 name">
-
-    <div class="score" id="score1">0</div>
-    <div class="score-label">TOTAL SCORE</div>
-
-    <div class="entry">
-      <input id="points1" type="number"
-        inputmode="numeric" placeholder="Points">
-      <button onclick="add(1)">+ Add</button>
-    </div>
-
-    <p class="hint">Enter this round's points</p>
-  </article>
-
-  <article class="team">
-    <h2>✿ TEAM 02 ✿</h2>
-    <input class="name" id="name2"
-      value="Team B" aria-label="Team 2 name">
-
-    <div class="score" id="score2">0</div>
-    <div class="score-label">TOTAL SCORE</div>
-
-    <div class="entry">
-      <input id="points2" type="number"
-        inputmode="numeric" placeholder="Points">
-      <button onclick="add(2)">+ Add</button>
-    </div>
-
-    <p class="hint">Enter this round's points</p>
-  </article>
-
+<section class="scoregrid" aria-label="Team scores">
+<article class="team" id="teamCard0"><div class="teaminner">
+<h2 class="teamlabel" id="teamLabel0">❀ ଦଳ ୦୧ ❀</h2><input class="name" id="name0" value="ଦଳ ୦୧" aria-label="Team one name" maxlength="24">
+<div class="score" id="score0">0</div><div class="scorecaption" id="caption0">ମୋଟ ଅଙ୍କ</div>
+<input class="points" id="points0" type="number" inputmode="numeric" placeholder="ଅଙ୍କ" aria-label="Points for team one">
+<button class="add" id="add0">＋ ଅଙ୍କ ଯୋଡ଼ନ୍ତୁ</button><p class="hint" id="hint0">ଏହି ରାଉଣ୍ଡର ଅଙ୍କ ଲେଖନ୍ତୁ</p>
+</div></article>
+<article class="team" id="teamCard1"><div class="teaminner">
+<h2 class="teamlabel" id="teamLabel1">❀ ଦଳ ୦୨ ❀</h2><input class="name" id="name1" value="ଦଳ ୦୨" aria-label="Team two name" maxlength="24">
+<div class="score" id="score1">0</div><div class="scorecaption" id="caption1">ମୋଟ ଅଙ୍କ</div>
+<input class="points" id="points1" type="number" inputmode="numeric" placeholder="ଅଙ୍କ" aria-label="Points for team two">
+<button class="add" id="add1">＋ ଅଙ୍କ ଯୋଡ଼ନ୍ତୁ</button><p class="hint" id="hint1">ଏହି ରାଉଣ୍ଡର ଅଙ୍କ ଲେଖନ୍ତୁ</p>
+</div></article>
 </section>
-
-<section class="history">
-  <h3>☸ Round History ☸</h3>
-  <p class="subtitle">Your game • Your scores • Your memories</p>
-  <div id="history">
-    <div class="empty">❀ No rounds added yet ❀</div>
-  </div>
-</section>
-
-<div class="ornament">❖ ✦ ❖</div>
-
-<footer class="footer">
-  <strong>Designed with Odisha Heritage</strong><br>
-  Inspired by the art and traditions of Odisha<br>
-  Scores are stored locally on this device.<br>
-  <strong>Made with ♥</strong>
-</footer>
-
-</main>
-
+<section class="history"><h2 id="historyTitle">☸ ରାଉଣ୍ଡ ଇତିହାସ ☸</h2><p class="sub" id="historySub">ଆପଣଙ୍କ ଖେଳ • ଆପଣଙ୍କ ଅଙ୍କ • ଆପଣଙ୍କ ସ୍ମୃତି</p><div class="historylist" id="historyList"><div class="empty">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରାଉଣ୍ଡ ନାହିଁ</div></div></section>
+<footer class="footer">✦ MADE WITH ଓଡ଼ିଶା HERITAGE ✦<br><span id="footerNote">ଆପଣଙ୍କ ଖେଳ, ଆପଣଙ୍କ ନିୟମ</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const STORAGE_KEY = "cardScoreOdisha";
-
-let rounds = [];
-let names = ["Team A","Team B"];
-
-try {
-  const saved = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || "null"
-  );
-
-  if(saved && Array.isArray(saved.rounds)) {
-    rounds = saved.rounds;
-    names = saved.names || names;
-  } else {
-    rounds = JSON.parse(
-      localStorage.getItem("cardScoreRounds") || "[]"
-    );
-  }
-} catch(e) {
-  rounds = [];
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='shankar-judgement-spatial-v1';
+const translations={
+or:{title:'ଜଜମେଣ୍ଟ',subtitle:'ପାରମ୍ପରିକ କାର୍ଡ ଖେଳ ସ୍କୋର କାଲକୁଲେଟର',undo:'↶ ରାଉଣ୍ଡ Undo',reset:'⟳ ଖେଳ Reset',team:'ଦଳ',total:'ମୋଟ ଅଙ୍କ',points:'ଅଙ୍କ',add:'＋ ଅଙ୍କ ଯୋଡ଼ନ୍ତୁ',hint:'ଏହି ରାଉଣ୍ଡର ଅଙ୍କ ଲେଖନ୍ତୁ',history:'☸ ରାଉଣ୍ଡ ଇତିହାସ ☸',historySub:'ଆପଣଙ୍କ ଖେଳ • ଆପଣଙ୍କ ଅଙ୍କ • ଆପଣଙ୍କ ସ୍ମୃତି',empty:'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରାଉଣ୍ଡ ନାହିଁ',footer:'ଆପଣଙ୍କ ଖେଳ, ଆପଣଙ୍କ ନିୟମ',confirm:'ସମସ୍ତ ସ୍କୋର ଏବଂ ରାଉଣ୍ଡ ଇତିହାସ ମିଟାଇବେ?',added:'ଅଙ୍କ ଯୋଡ଼ାଗଲା!',undone:'ଶେଷ ରାଉଣ୍ଡ Undo ହେଲା',nothing:'Undo କରିବାକୁ କୌଣସି ରାଉଣ୍ଡ ନାହିଁ',resetDone:'ଖେଳ Reset ହେଲା',invalid:'ଦୟାକରି ଅଙ୍କ ଲେଖନ୍ତୁ',download:'ସ୍କୋର ଡାଉନଲୋଡ୍ ହେଲା',teamname:'ଦଳ'},
+en:{title:'Judgement',subtitle:'Traditional Card Game Score Calculator',undo:'↶ Undo Round',reset:'⟳ Reset Game',team:'TEAM',total:'TOTAL SCORE',points:'Points',add:'＋ Add Points',hint:"Enter this round's points",history:'☸ Round History ☸',historySub:'Your game • Your scores • Your memories',empty:'No rounds yet',footer:'Your game, your rules',confirm:'Clear all scores and round history?',added:'Points added!',undone:'Last round undone',nothing:'There is no round to undo',resetDone:'Game reset',invalid:'Please enter points',download:'Score downloaded',teamname:'TEAM'}
+};
+let state={scores:[0,0],names:['ଦଳ ୦୧','ଦଳ ୦୨'],history:[],lang:'or'};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.scores)&&saved.scores.length===2&&Array.isArray(saved.history)){state={...state,...saved};}}catch(e){}
+let toastTimer;
+function t(k){return translations[state.lang][k]||translations.en[k]||k}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function showToast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function render(){
+$('title').textContent=t('title');$('subtitle').textContent=t('subtitle');$('undoBtn').textContent=t('undo');$('resetBtn').textContent=t('reset');$('historyTitle').textContent=t('history');$('historySub').textContent=t('historySub');$('footerNote').textContent=t('footer');$('langBtn').textContent=state.lang==='or'?'English':'ଓଡ଼ିଆ';
+for(let i=0;i<2;i++){if(document.activeElement!==$('name'+i))$('name'+i).value=state.names[i];$('teamLabel'+i).textContent=`❀ ${t('team')} ${i===0?'୦୧':'୦୨'} ❀`;$('score'+i).textContent=state.scores[i];$('caption'+i).textContent=t('total');$('points'+i).placeholder=t('points');$('add'+i).textContent=t('add');$('hint'+i).textContent=t('hint');}
+const list=$('historyList');list.innerHTML='';
+if(!state.history.length){const d=document.createElement('div');d.className='empty';d.textContent=t('empty');list.appendChild(d)}
+[...state.history].reverse().forEach((r,idx)=>{const row=document.createElement('div');row.className='historyrow';const left=document.createElement('span');left.textContent=`${state.lang==='or'?'ରାଉଣ୍ଡ':'Round'} ${state.history.length-idx} · ${r.name}`;const right=document.createElement('strong');right.textContent=`${r.points>=0?'+':''}${r.points} → ${r.total}`;row.append(left,right);list.appendChild(row)});
+const max=Math.max(...state.scores);for(let i=0;i<2;i++)$('teamCard'+i).classList.toggle('winner',state.history.length>0&&state.scores[i]===max&&state.scores[0]!==state.scores[1]);
+save();
 }
-
-const name1 = document.getElementById("name1");
-const name2 = document.getElementById("name2");
-
-name1.value = names[0] || "Team A";
-name2.value = names[1] || "Team B";
-
-function totals() {
-  return [
-    rounds.reduce((s,r)=>s+r.a,0),
-    rounds.reduce((s,r)=>s+r.b,0)
-  ];
-}
-
-function save() {
-  names = [
-    name1.value || "Team A",
-    name2.value || "Team B"
-  ];
-
-  localStorage.setItem(STORAGE_KEY,
-    JSON.stringify({rounds,names})
-  );
-
-  render();
-}
-
-function add(team) {
-  const el = document.getElementById("points"+team);
-  const raw = el.value;
-
-  if(raw.trim()==="" || !Number.isFinite(Number(raw))) {
-    alert("Please enter a valid score.");
-    return;
-  }
-
-  const n = Number(raw);
-
-  if(!Number.isSafeInteger(n)) {
-    alert("Please enter a whole number.");
-    return;
-  }
-
-  rounds.push({
-    a: team===1 ? n : 0,
-    b: team===2 ? n : 0
-  });
-
-  el.value = "";
-  save();
-}
-
-function undo() {
-  if(!rounds.length) {
-    alert("No round available to undo.");
-    return;
-  }
-
-  if(!confirm("Undo the last score entry?")) return;
-
-  rounds.pop();
-  save();
-}
-
-function resetGame() {
-  if(!confirm("Reset all scores and round history?")) return;
-
-  rounds = [];
-  save();
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-function render() {
-  const t = totals();
-
-  document.getElementById("score1").textContent=t[0];
-  document.getElementById("score2").textContent=t[1];
-
-  const h=document.getElementById("history");
-
-  if(!rounds.length) {
-    h.innerHTML='<div class="empty">❀ No rounds added yet ❀</div>';
-    return;
-  }
-
-  const n1=escapeHtml(name1.value || "Team A");
-  const n2=escapeHtml(name2.value || "Team B");
-
-  h.innerHTML=rounds.map((r,i)=>`
-    <div class="round">
-      <span>
-        <small>ROUND ${i+1}</small>
-        <b>${n1}: ${r.a>=0?"+":""}${r.a}</b>
-      </span>
-      <span>
-        <small>TEAM SCORE</small>
-        <b>${n2}: ${r.b>=0?"+":""}${r.b}</b>
-      </span>
-      <span class="total">
-        ${r.a+r.b>=0?"+":""}${r.a+r.b}
-        <small style="display:block">Combined</small>
-      </span>
-    </div>
-  `).reverse().join("");
-}
-
-function exportScores() {
-  const t=totals();
-  const n1=name1.value || "Team A";
-  const n2=name2.value || "Team B";
-
-  let out="JUDGEMENT CARD SCORE\n";
-  out+="ODISHA EDITION\n\n";
-  out+=n1+": "+t[0]+"\n";
-  out+=n2+": "+t[1]+"\n\n";
-  out+="ROUND HISTORY\n";
-
-  rounds.forEach((r,i)=>{
-    out+=`Round ${i+1}: ${n1} ${r.a} | ${n2} ${r.b}\n`;
-  });
-
-  const blob=new Blob([out],{type:"text/plain"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download="odisha-judgement-score.txt";
-  a.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-name1.addEventListener("input",save);
-name2.addEventListener("input",save);
-
-document.getElementById("points1")
-.addEventListener("keydown",e=>{
-  if(e.key==="Enter") add(1);
-});
-
-document.getElementById("points2")
-.addEventListener("keydown",e=>{
-  if(e.key==="Enter") add(2);
-});
-
+function add(i){const input=$('points'+i);const val=input.value.trim();if(val===''||!Number.isFinite(Number(val))){showToast(t('invalid'));input.focus();return}const points=Number(val);const name=$('name'+i).value.trim()||`${t('team')} ${i+1}`;state.names[i]=name;state.scores[i]+=points;state.history.push({team:i,name,points,total:state.scores[i],at:new Date().toISOString()});input.value='';render();const score=$('score'+i);score.classList.remove('bump');void score.offsetWidth;score.classList.add('bump');showToast(t('added'));if(state.scores[0]!==state.scores[1]&&state.scores[i]===Math.max(...state.scores)){sparkles()}}
+function undo(){if(!state.history.length){showToast(t('nothing'));return}const r=state.history.pop();state.scores[r.team]-=r.points;render();showToast(t('undone'))}
+function reset(){if(!confirm(t('confirm')))return;state.scores=[0,0];state.history=[];render();showToast(t('resetDone'))}
+function download(){const lines=['Judgement Card Score',`${state.names[0]}: ${state.scores[0]}`,`${state.names[1]}: ${state.scores[1]}`,'','Round History',...state.history.map((r,i)=>`${i+1}. ${r.name}: ${r.points} (Total: ${r.total})`)];const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='judgement-score.txt';a.click();URL.revokeObjectURL(url);showToast(t('download'))}
+function sparkles(){const symbols=['✦','❀','◆','✧'];for(let i=0;i<14;i++){const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(3+Math.random()*3)+'s';el.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),6500)}}
+$('add0').addEventListener('click',()=>add(0));$('add1').addEventListener('click',()=>add(1));$('points0').addEventListener('keydown',e=>{if(e.key==='Enter')add(0)});$('points1').addEventListener('keydown',e=>{if(e.key==='Enter')add(1)});$('name0').addEventListener('input',e=>{state.names[0]=e.target.value;save()});$('name1').addEventListener('input',e=>{state.names[1]=e.target.value;save()});$('undoBtn').addEventListener('click',undo);$('resetBtn').addEventListener('click',reset);$('downloadBtn').addEventListener('click',download);$('langBtn').addEventListener('click',()=>{state.lang=state.lang==='or'?'en':'or';render()});
 render();
-
-if("serviceWorker" in navigator) {
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error=>console.log("Service Worker:",error));
-  });
-}
+// Ambient floating heritage flecks; limited rate for mobile performance.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{if(document.hidden)return;const e=document.createElement('span');e.className='petal';e.textContent=['✦','❀','◆'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(8+Math.random()*7)+'s';e.style.fontSize=(10+Math.random()*12)+'px';e.style.opacity='.38';document.body.appendChild(e);setTimeout(()=>e.remove(),16000)},1800)}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
 </script>
 </body>
 </html>

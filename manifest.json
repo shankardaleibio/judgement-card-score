@@ -1,24 +1,23 @@
-
 {
-  "name": "SHANKAR DALEI - Judgement Card Score",
-  "short_name": "Judgement Score",
-  "description": "Two-team Judgement card game score calculator",
+  "name": "Odisha Heritage Judgement",
+  "short_name": "Judgement",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#101827",
-  "theme_color": "#101827",
+  "background_color": "#f7e8c9",
+  "theme_color": "#681e2c",
+  "description": "Traditional Odisha heritage card game score calculator",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
